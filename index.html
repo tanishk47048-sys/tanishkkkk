@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Sorry Letter ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow: hidden;
+            background: linear-gradient(to top, #ff9a9e, #fad0c4);
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% {transform: translateY(0) rotate(0deg); opacity: 1;}
+            100% {transform: translateY(-110vh) rotate(360deg); opacity: 0;}
+        }
+
+        .page {
+            display: none;
+            padding: 20px;
+            width: 100%;
+            max-width: 500px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .active {
+            display: block;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #b30059;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.5;
+            color: #444;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        img {
+            margin: 15px 0;
+            width: 90%;
+            max-width: 300px;
+            border-radius: 20px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border: 5px solid white;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            min-width: 100px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            background: #ff758c;
+        }
+
+        .btn-group {
+            margin-top: 20px;
+            position: relative;
+            height: 60px;
+        }
+
+        #noBtn {
+            position: absolute;
+            background: #999;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<script>
+    // Floating hearts
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+        heart.style.fontSize = (15 + Math.random() * 25) + "px";
+        document.body.appendChild(heart);
+    }
+
+    function nextPage(num){
+        document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+        document.getElementById("page"+num).classList.add("active");
+    }
+
+    function moveNo() {
+        const btn = document.getElementById('noBtn');
+        const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+        btn.style.position = 'fixed';
+        btn.style.left = x + 'px';
+        btn.style.top = y + 'px';
+    }
+
+    function accepted() {
+        document.body.innerHTML = `
+            <div style="text-align:center; margin-top:20%;">
+                <h1 style="color:#b30059;">Thank You For Forgiving Me ❤️</h1>
+                <p style="font-size:20px;">I Promise To Be Better Every Day 🥺</p>
+            </div>
+        `;
+    }
+</script>
+
+<div class="page active" id="page1">
+    <h1>My Sorry Letter To You</h1>
+    <img src="page1.jpg">
+    <br>
+    <button onclick="nextPage(2)">Next ❤️</button>
+</div>
+
+<div class="page" id="page2">
+    <h1>I Know I Hurt You</h1>
+    <img src="page2.jpg">
+    <br>
+    <button onclick="nextPage(3)">Next ❤️</button>
+</div>
+
+<div class="page" id="page3">
+    <h1>You Didn't Deserve That</h1>
+    <img src="page3.jpg">
+    <br>
+    <button onclick="nextPage(4)">Next ❤️</button>
+</div>
+
+<div class="page" id="page4">
+    <h1>I Was Wrong And I'm Sorry</h1>
+    <img src="page4.jpg">
+    <br>
+    <button onclick="nextPage(5)">Next ❤️</button>
+</div>
+
+<div class="page" id="page5">
+    <h1>Forgive Me?</h1>
+    <p>
+       I know words can't undo what I did, but I need you to know that you are very special to me. I've been thinking about all our beautiful moments together, and I realize how much I've hurt you.<br><br>
+        Can you please forgive me...? 😭❤️
+    </p>
+    <img src="page5.jpg">
+    
+    <div class="btn-group">
+        <button onclick="accepted()">Yes ❤️</button>
+        <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No</button>
+    </div>
+</div>
+
+</body>
+</html>
